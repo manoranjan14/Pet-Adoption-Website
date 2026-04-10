@@ -144,20 +144,26 @@ if(isset($_POST['savechanges'])){
 		$sql =("SELECT * FROM tblorders WHERE cname = '$name'") or die (mysqli_error());
     $result=mysqli_query($con, $sql);
 			if(mysqli_num_rows($result)==5){
-					echo '<script>alert("You reach maximum order of 5");
-								window.loaction.href="availableframe.php";</script>';
-				}
-				else{
+				$_SESSION['toast_msg'] = "You reached the maximum order of 5";
+				$_SESSION['toast_type'] = "error";
+				header("Location: availableframe.php");
+				exit();
+			}
+			else{
 
-				$sql = ("INSERT INTO tblorders VALUES(NULL,'$name','$address','$contact','$id','$qty','new',NULL,'$otype','$datep')") or die (mysqli_error());
+			$sql = ("INSERT INTO tblorders VALUES(NULL,'$name','$address','$contact','$id','$qty','new',NULL,'$otype','$datep')") or die (mysqli_error());
         $result=mysqli_query($con, $sql);
-							if($result==true){
-								echo '<script>alert("Your order will be process.The system will follow up by contacting your number thankyou!");
-											 window.location.href="availableframe.php"</script>';}
-											 else{
-												 echo '<script>alert("Sorry unable to process your request. please try again later!");
-											 window.location.href="availableframe.php"</script>';
-												 }
+						if($result==true){
+							$_SESSION['toast_msg'] = "Your order will be processed. We will follow up by contacting your number. Thank you!";
+							$_SESSION['toast_type'] = "success";
+							header("Location: availableframe.php");
+							exit();
+						} else {
+							$_SESSION['toast_msg'] = "Sorry, unable to process your request. Please try again later!";
+							$_SESSION['toast_type'] = "error";
+							header("Location: availableframe.php");
+							exit();
+						}
 	}	}
 ?>
     <script src="js/jquery.js"></script>

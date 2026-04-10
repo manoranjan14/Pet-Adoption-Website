@@ -20,10 +20,10 @@ session_start();
 	$sql = ("INSERT INTO foods VALUES (NULL,'$package','$size','$status','$location','$price')") or die (mysqli_error());
 	$result=mysqli_query($con, $sql);
 				
-			echo '<script>
-					window.alert("Sucessfully Updated!")
-					window.location.href="FBW.php";
-				</script>';	
+			$_SESSION['toast_msg'] = "Successfully Updated!";
+			$_SESSION['toast_type'] = "success";
+			header("Location: FBW.php");
+			exit();	
 	}
 	else if(isset($_POST['secondsubmit'])){
 	$package =  $_POST['package'];
@@ -43,10 +43,10 @@ session_start();
 	$sql=("INSERT INTO foods VALUES (NULL,'$package','$size','$status','$location','price')") or die (mysqli_error());
 	$result=mysqli_query($con, $sql);
 				
-			echo '<script>
-					window.alert("Sucessfully Updated!")
-					window.location.href="FBW.php";
-				</script>';	
+			$_SESSION['toast_msg'] = "Successfully Updated!";
+			$_SESSION['toast_type'] = "success";
+			header("Location: FBW.php");
+			exit();	
 	}
 	if(isset($_POST['thirdsubmit'])){
 	$package =  $_POST['package'];
@@ -65,10 +65,10 @@ session_start();
 
 	$sql=("INSERT INTO foods VALUES (NULL,'$package','$size','$status','$location','$price')") or die (mysqli_error());
 	$result=mysqli_query($con, $sql);
-			echo '<script>
-					window.alert("Sucessfully Updated!")
-					window.location.href="FBW.php";
-				</script>';	
+			$_SESSION['toast_msg'] = "Successfully Updated!";
+			$_SESSION['toast_type'] = "success";
+			header("Location: FBW.php");
+			exit();	
 	}
 mysqli_close($con);
 
