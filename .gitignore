@@ -1,0 +1,13 @@
+# Credentials
+.env
+
+# Uploads
+upload/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
